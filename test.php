@@ -3,8 +3,6 @@
 require_once('model/User.php');
 require_once('model/UserDAO.php');
 require_once('model/ArticleDAO.php');
-
-
 /*
 $u = new User();
 echo $u;
@@ -25,27 +23,27 @@ echo '<br>';
 
 // Passage par getter et setter "magiques"
 $u->id = 42;
-#$u->set('id', 42);
+#$u->__set('id', 42);
 echo $u;
 echo '<br>';
 
 $u->pouet = "coucouloulou";
-#$u->set('pouet', 42);
+#$u->__set('pouet', 42);
 echo $u;
 echo '<br>';
 */
 
-//$dao = new UserDAO();
-//$user = $dao->find(4);
-//var_dump($user);
+// $dao = new UserDAO();
+//$user = $dao->find(132);
 //echo $user;
 //var_dump($user);
 
-//$users = $dao->findALL();
-//var_dump($users);
+// $users = $dao->findAll();
+// var_dump($users);
 
 $daoArticle = new ArticleDAO();
-$a = $daoArticle->find(2);
+//$a = $daoArticle->find(2);
+//var_dump($a);
 
-$articles = daoArticle->findAll();
+$articles = $daoArticle->findAll();
 var_dump($articles);

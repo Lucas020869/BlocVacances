@@ -1,23 +1,33 @@
 <?php
-require_once('model/articleDAO.php');
+require_once('model/ArticleDAO.php');
 
 $daoArticle = new ArticleDAO();
-$artilces = $ daoArticle->findAll();
+$articles = $daoArticle->findAll();
 
+?>
 
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE html>
+<html>
 <head>
-  <meta charset="utf-8">
-  <title>Titre de la page</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Tous les articles</title>
 </head>
 <body>
 
-		<h1>Tous les artilces</h1>
+	<h1>Tous les articles</h1>
 
-		<?php foreach ($articles as $article) { ?>
+	<?php foreach ($articles as $article) { ?>
+	<section>
 
-			
-		}
+		<h2><?= $article->getTitle() ?></h2>
+		<h3>Écrit par <?= $article->getAuthor()->getName()  ?> le <?= $article->getPublishedAt()->format('d/m/Y à h\hi') ?></h3>
+		<p><?= $article->getContent() ?>
+
+	</section>
+	<hr>
+	<?php } ?>
+
+
 </body>
 </html>

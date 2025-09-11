@@ -8,7 +8,7 @@ class ArticleDAO {
 	public function __construct() {
 		try {
 			$this->bdd = new PDO('mysql:host=localhost;dbname=blocvacances', 'root', '');
-		} catch(Exception $e){
+		} catch(Exception $e) {
 			die('ERROR : '.$e->getMessage());
 		}
 	}
@@ -19,12 +19,12 @@ class ArticleDAO {
 		$stmt = $this->bdd->prepare($sql);
 		$stmt->execute([$id]);
 
-		$data = $stmt->fentch();
+		$data = $stmt->fetch();
 		if($data) {
-			$a = new article();
+			$a = new Article();
 			$a->setId($data['id']);
 			$a->setTitle($data['title']);
-			$a->setPublishedAt(new DateTime['published_at']);
+			$a->setPublishedAt(new DateTime($data['published_at']));
 			$a->setPicture($data['picture']);
 			$a->setContent($data['content']);
 			$daoUser = new UserDAO;
@@ -38,18 +38,18 @@ class ArticleDAO {
 		$sql = 'SELECT * FROM Articles';
 		$stmt = $this->bdd->query($sql);
 
-		while($data = $stmt->fentch()){
-			$a = new article();
+		$tab = [];
+		while($data = $stmt->fetch()) {
+			$a = new Article();
 			$a->setId($data['id']);
 			$a->setTitle($data['title']);
-			$a->setPublishedAt(new DateTime['published_at']);
+			$a->setPublishedAt(new DateTime($data['published_at']));
 			$a->setPicture($data['picture']);
 			$a->setContent($data['content']);
 			$daoUser = new UserDAO;
 			$u = $daoUser->find($data['user_id']);
 			$a->setAuthor($u);
 			$tab[] = $a;
-
 		}
 		return $tab;
 	}

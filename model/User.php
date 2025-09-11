@@ -10,13 +10,13 @@ class User {
 
 
 	# constructeur (unique en PHP)
-	public function __construct(int $id = 0, string $name = "", 
-		string $mail = "", string $password="") {
+	public function __construct(int $id = 0, string $name = "", string $mail = "", string $password="") {
 		$this->id = $id;
 		$this->name = $name;
 		$this->mail = $mail;
 		$this->password = $password;
 	}
+
 
 	# accesseurs
 	public function getId(): int { return $this->id; }
