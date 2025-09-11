@@ -35,8 +35,28 @@ class Article{
 	public function getUser(): string {	return $this->user;	}
 	public function setUser(string $user): void { $this->user = $user; }
 
+	public function setPublishedAt(DateTime $pa){
+		$this->published_at = $pa;
+	}
+
+	public function setTitle(string $t){
+		$this->title = $t;
+	}
+
+	public function setContent(string $c){
+		$this->content = $c;
+	}
+
+	public function setPicture(string $p) {
+		$this->picture = $p;
+	}
+
+	public function setAuthor(User $u){
+		$this->author = $u;
+	}
+
 	# toString
-	public string __toString() : string {
+	public function string __toString() : string {
 		return "Article{ id=" .$this->id.
 				"title=" .$this->title.
 				"published_at=" .$this->puplished_at. 

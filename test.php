@@ -2,6 +2,9 @@
 
 require_once('model/User.php');
 require_once('model/UserDAO.php');
+require_once('model/ArticleDAO.php');
+
+
 /*
 $u = new User();
 echo $u;
@@ -32,13 +35,17 @@ echo $u;
 echo '<br>';
 */
 
-$dao = new UserDAO();
+//$dao = new UserDAO();
 //$user = $dao->find(4);
 //var_dump($user);
 //echo $user;
 //var_dump($user);
 
-$users = $dao->findALL();
-var_dump($users);
+//$users = $dao->findALL();
+//var_dump($users);
 
+$daoArticle = new ArticleDAO();
+$a = $daoArticle->find(2);
 
+$articles = daoArticle->findAll();
+var_dump($articles);
