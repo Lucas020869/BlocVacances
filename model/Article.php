@@ -36,7 +36,7 @@ class Article{
 	public function setUser(string $user): void { $this->user = $user; }
 
 	# toString
-	public string __toString() {
+	public string __toString() : string {
 		return "Article{ id=" .$this->id.
 				"title=" .$this->title.
 				"published_at=" .$this->puplished_at. 

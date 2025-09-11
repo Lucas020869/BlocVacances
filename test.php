@@ -1,7 +1,8 @@
 <?php
 
 require_once('model/User.php');
-
+require_once('model/UserDAO.php');
+/*
 $u = new User();
 echo $u;
 echo '<br>';
@@ -29,3 +30,9 @@ $u->pouet = "coucouloulou";
 #$u->set('pouet', 42);
 echo $u;
 echo '<br>';
+*/
+
+
+$dao = new UserDAO();
+
+
