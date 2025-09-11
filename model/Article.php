@@ -1,4 +1,5 @@
 <?php
+require_once('User.php');
 
 class Article{
 	private int $id;
@@ -6,16 +7,42 @@ class Article{
 	private DateTime $published_at;
 	private string $picture;
 	private string $content;
-	private User $user;
+	private User $author;
 
 
 	# constructeur (unique en PHP)
 	public function __construct(int $id = 0, string $title = "", string $published_at = "", string $picture = "", 
-		string $content = "") {
+		string $content = "", User $author) {
 		$this->id = $id;
-		$this->name = $name;
-		$this->mail = $mail;
-		$this->password = $password;
+		$this->title = $title;
+		$this->published_at = $published_at;
+		$this->picture = $picture;		
+		$this->content = $content;
+		$this->author = $author;
+	}
+
+	# accesseurs
+	public function getId() : int { return $this->id; }
+	public function setId(int $id) : void { $this->id = $id; }
+	public function getTitle() : string { return $this->title; }
+	public function setTitle(string $t): void { $this->title = $t; }
+	public function getPuplished_at(): string {	return $this->p;	}
+	public function setPuplished_at(string $p): void { $this->puplished_at = $p; }
+	public function getPicture(): string {	return $this->picture;	}
+	public function setPicture(string $pic): void { $this->picture = $pic; }
+	public function getContent(): string {	return $this->content;	}
+	public function setContent(string $c): void { $this->content= $c; }
+	public function getUser(): string {	return $this->user;	}
+	public function setUser(string $user): void { $this->user = $user; }
+
+	# toString
+	public string __toString() {
+		return "Article{ id=" .$this->id.
+				"title=" .$this->title.
+				"published_at=" .$this->puplished_at. 
+				"picture=" .$this->picture.  
+				"content=" .$this->content.
+				"author=" .$this->author. '}';
 	}
 
 }
