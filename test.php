@@ -32,7 +32,13 @@ echo $u;
 echo '<br>';
 */
 
-
 $dao = new UserDAO();
+//$user = $dao->find(4);
+//var_dump($user);
+//echo $user;
+//var_dump($user);
+
+$users = $dao->findALL();
+var_dump($users);
 
 
